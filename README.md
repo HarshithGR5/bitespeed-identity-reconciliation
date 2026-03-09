@@ -2,13 +2,33 @@
 
 A backend service that identifies and tracks customer identity across multiple purchases using email and phone number reconciliation.
 
-## Live Endpoint
+## Hosted API
 
-> **Base URL:** `https://bitespeed-identity.onrender.com`
->
-> **POST** `/identify`
+**Base URL:** `https://bitespeed-identity-reconciliation-r4id.onrender.com`
 
-_(Update the URL after deploying to Render)_
+**Endpoint:** `POST /identify`
+
+### Example Request
+
+```json
+{
+  "email": "doc@hillvalley.edu",
+  "phoneNumber": "123456"
+}
+```
+
+### Example Response
+
+```json
+{
+  "contact": {
+    "primaryContactId": 1,
+    "emails": ["doc@hillvalley.edu"],
+    "phoneNumbers": ["123456"],
+    "secondaryContactIds": []
+  }
+}
+```
 
 ## Tech Stack
 
